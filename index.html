@@ -1219,14 +1219,6 @@ body::before {
   .social-link { width: 40px; height: 40px; }
 }
 
-/* Put the hero copy first on narrow screens. Network native creatives can
-   be very tall on small phones, and they must not bury the headline. */
-@media (max-width: 799.98px) {
-  .hero > .container { display: flex; flex-direction: column; }
-  .hero > .container > .adx-land-native { order: 2; }
-  .hero > .container > .hero__inner { order: 1; }
-}
-
 @media (max-width: 400px) {
   .logo { font-size: var(--text-xl); }
   .footer-bottom__links { gap: var(--space-4); }
@@ -1242,9 +1234,113 @@ body::before {
 @media (max-width: 640px) {
   .btn-dl::after { animation: none !important; }
 }
+
+/* ===== MOBILE OPTIMIZATION (320–480px) ===== */
+@media (max-width: 768px) {
+  .nav-cta { gap: var(--space-2); margin-left: 0; }
+  .game-card__header { min-width: 0; }
+  .hamburger {
+    width: 44px; height: 44px; padding: 0;
+    align-items: center; justify-content: center;
+  }
+
+  /* The header is fixed; without this the hero eyebrow slides underneath it. */
+  .hero { padding-block-start: calc(var(--nav-h) + var(--space-8)); }
+
+  /* The fixed header is the containing block for fixed children, so anchor the
+     mobile menu to the header itself and size it against the viewport. */
+  .primary-nav.is-open {
+    position: absolute;
+    inset: 100% 0 auto 0;
+    height: calc(100vh - var(--nav-h));
+    height: calc(100dvh - var(--nav-h));
+    /* Solid: the translucent panel let hero copy ghost through on mobile GPUs */
+    background: #06040e;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (max-width: 480px) {
+  /* The flex gap was splitting the brand into "stick" + "ach" */
+  .logo { gap: 0; }
+  .logo__icon { margin-right: 10px; }
+
+  .hero__subheading {
+    font-size: var(--text-base);
+    line-height: 1.6;
+    margin-block-end: var(--space-6);
+  }
+  .hero__actions { gap: var(--space-3); margin-block-end: var(--space-8); }
+  .hero__social-proof {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+    width: 100%;
+  }
+  .hero__stat { align-items: center; text-align: center; }
+  .hero__stat-divider { display: none; }
+  .hero__stat-value { font-size: var(--text-xl); }
+  .hero__stat-label { font-size: 10px; letter-spacing: .04em; }
+
+  .trust-bar__inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+  .trust-bar__item { font-size: var(--text-xs); gap: var(--space-2); }
+  .trust-bar__item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .section-header { margin-block-end: var(--space-8); }
+  .section-header__sub,
+  .cta-banner__sub { font-size: var(--text-base); }
+  .faq-trigger { padding: var(--space-4); gap: var(--space-3); }
+  .faq-body__inner { padding: 0 var(--space-4); }
+
+  .popup-overlay {
+    align-items: flex-start;
+    padding: var(--space-4);
+    overflow-y: auto;
+  }
+  .popup {
+    margin: auto;
+    padding: var(--space-6) var(--space-4);
+    max-height: calc(100vh - var(--space-8));
+    max-height: calc(100dvh - var(--space-8));
+    overflow-y: auto;
+  }
+  .popup__icon,
+  .popup-icon { width: 84px; height: 84px; margin-block-end: var(--space-4); }
+  .popup__title { font-size: var(--text-xl); }
+  .popup__desc { font-size: var(--text-sm); }
+  .popup__trust { flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+  .popup__close { top: var(--space-3); right: var(--space-3); width: 38px; height: 38px; }
+}
+
+@media (max-width: 400px) {
+  .logo { font-size: 1.125rem; }
+  .logo__icon { width: 34px; height: 34px; font-size: 1rem; margin-right: 8px; }
+
+  /* Icon-only header CTA keeps the action without crowding the bar */
+  .nav-cta .btn--primary {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: var(--radius-full);
+    font-size: 0;
+    gap: 0;
+  }
+  .nav-cta .btn--primary svg { font-size: 15px; }
+
+  .hero__heading { font-size: clamp(1.85rem, 8.5vw, 2.3rem); }
+  .hero__stat-label { font-size: 9px; }
+  .trust-bar__inner { gap: 8px 10px; }
+  .game-card__tags .tag { font-size: 9px; padding-inline: 6px; }
+}
 </style>
-  <!-- Adsterra placement styles (additive, scoped) -->
-  <link rel="stylesheet" href="ads/adx.css">
 </head>
 
 <body>
@@ -1289,7 +1385,6 @@ body::before {
     </div>
   </header>
 
-
   <!-- ═══════════════════════════════════════════
        HERO
   ═══════════════════════════════════════════ -->
@@ -1299,15 +1394,6 @@ body::before {
     <div class="hero__orb hero__orb--3" aria-hidden="true"></div>
 
     <div class="container">
-
-      <!-- Adsterra: native banner below the header -->
-      <aside id="adx-land-native" class="adx-slot adx-land-native" data-adx="native" aria-label="Advertisement">
-        <span class="adx-label">Advertisement</span>
-        <div class="adx-native-box">
-          <div id="container-6485158c813fef21d30337b3bbc0a341"></div>
-        </div>
-      </aside>
-      <script async="async" data-cfasync="false" src="https://bauval.org/21/6485158c813fef21d30337b3bbc0a341"></script>
 
       <div class="hero__inner">
 
@@ -1651,11 +1737,6 @@ body::before {
               </a>
             </div>
           </article>
-          <!-- Adsterra: mid-grid banner (728x90 desktop / 320x50 mobile) -->
-          <aside class="adx-slot adx-grid-break" data-adx="banner" data-adx-desktop="728x90" data-adx-mobile="320x50" aria-label="Advertisement">
-            <span class="adx-label">Advertisement</span>
-            <div class="adx-frame"></div>
-          </aside>
           <article class="game-card" data-title="Forza Horizon 5 Mobile">
             <div class="game-card__header">
               <div class="game-card__thumb">
@@ -3234,7 +3315,8 @@ body::before {
       const nav = $('#primary-nav');
       if (!btn || !nav) return;
 
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const isOpen = nav.classList.toggle('is-open');
         btn.setAttribute('aria-expanded', String(isOpen));
         btn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
@@ -3257,7 +3339,7 @@ body::before {
 
       // Close on outside click
       document.addEventListener('click', (e) => {
-        if (nav.classList.contains('is-open') && !nav.contains(e.target) && e.target !== btn) {
+        if (nav.classList.contains('is-open') && !nav.contains(e.target) && !btn.contains(e.target)) {
           nav.classList.remove('is-open');
           btn.setAttribute('aria-expanded', 'false');
           btn.innerHTML = '<svg class="fas fa-bars" width="1em" height="1em" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg>';
@@ -3462,8 +3544,6 @@ body::before {
       });
     })();
   </script>
-  <!-- Adsterra placement loader -->
-  <script src="ads/adx.js" defer></script>
   <!-- 100% privacy-first analytics -->
   <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b4784ba1114940d3a387404048216ff6"}'></script>
